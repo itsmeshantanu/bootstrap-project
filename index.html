@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>htmlBurger - Homepage Clone</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Google Fonts - Inter (close match) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --yellow: #ffcc00;
+            --dark: #111111;
+            --gray: #444444;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--dark);
+            background: #fff;
+        }
+
+        /* Navbar styles (from previous) */
+        .navbar {
+            padding: 1.35rem 0;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .navbar-brand img {
+            height: 48px;
+        }
+
+        .navbar-brand .since {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .nav-link {
+            color: var(--gray) !important;
+            font-weight: 500;
+            padding: 0.65rem 1.15rem !important;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--dark) !important;
+        }
+
+        .btn-outline-conversation {
+            border: 2px solid #000;
+            color: #000;
+            font-weight: 600;
+            padding: 0.65rem 1.45rem;
+            border-radius: 50px;
+        }
+
+        .btn-outline-conversation:hover {
+            background: #000;
+            color: white;
+        }
+
+        .btn-get-quote {
+            background: var(--yellow);
+            color: #000;
+            font-weight: 700;
+            padding: 0.65rem 1.65rem;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 4px 14px rgba(255, 204, 0, 0.3);
+        }
+
+        .btn-get-quote:hover {
+            background: #ffbb00;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 204, 0, 0.4);
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 140px 0 160px;
+            background: linear-gradient(135deg, #ffffff 0%, #f9f7ff 50%, #fff8e8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 1.8rem;
+        }
+
+        .highlight {
+            background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%);
+            background-size: 100% 110%;
+            padding: 0 6px;
+            display: inline-block;
+        }
+
+        .hero-cta {
+            background: var(--yellow);
+            color: #000;
+            font-weight: 700;
+            font-size: 1.25rem;
+            padding: 18px 48px;
+            border-radius: 60px;
+            border: none;
+            box-shadow: 0 8px 30px rgba(255, 204, 0, 0.35);
+            transition: all 0.3s;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 45px rgba(255, 204, 0, 0.45);
+        }
+
+        .risk-list {
+            font-size: 1.15rem;
+            color: var(--gray);
+            font-weight: 500;
+            margin: 2.5rem 0;
+        }
+
+        .trust-text {
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .clients {
+            margin-top: 5rem;
+            opacity: 0.85;
+        }
+
+        .clients img {
+            height: 38px;
+            filter: grayscale(100%);
+            transition: filter 0.4s;
+        }
+
+        .clients img:hover {
+            filter: grayscale(0%);
+        }
+
+        .illustration-container {
+            position: relative;
+            height: 380px;
+            margin: 2rem 0;
+        }
+
+        .illustration {
+            max-width: 100%;
+            height: auto;
+            max-height: 380px;
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .illustration-container {
+                height: 320px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 120px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .illustration-container {
+                height: 280px;
+            }
+        }
+
+        .hero {
+            padding: 140px 0 180px;
+            background: linear-gradient(135deg, #ffffff 0%, #fffaf0 50%, #f8f5ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.9rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: #000;
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 140px;
+            }
+
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(to bottom, transparent 58%, #ffcc00 58%);
+            background-size: 100% 105%;
+            line-height: 1.05;
+            display: inline-block;
+            padding: 0 5px;
+        }
+
+        .btn-quote {
+            background-color: #ffcc00;
+            color: #000;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 18px 56px;
+            border: none;
+            box-shadow: 0 8px 30px rgba(255, 204, 0, 0.35);
+            transition: all 0.28s ease;
+        }
+
+        .btn-quote:hover {
+            background-color: #ffbb00;
+            transform: translateY(-4px);
+            box-shadow: 0 16px 50px rgba(255, 204, 0, 0.5);
+        }
+
+        .hero-illustration {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .risk-badges ul {
+            margin: 0;
+            padding: 0;
+        }
+
+        .risk-badges li {
+            margin: 0 1.2rem;
+        }
+
+        .client-logos img {
+            filter: grayscale(100%);
+            transition: filter 0.4s ease;
+        }
+
+        .client-logos img:hover {
+            filter: grayscale(0%);
+        }
+
+        .trust-section {
+            background-color: #f8f9fa;
+            /* light gray/yellowish tint background */
+        }
+
+        .image-wrapper {
+            position: relative;
+            aspect-ratio: 4/3;
+            /* you can change to 16/9, 3/2 etc. */
+            background: #000;
+        }
+
+        .image-wrapper img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.4s ease;
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.04);
+        }
+
+        .trust-section h2 {
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .trust-section .btn-dark {
+            background-color: #000;
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+        }
+
+        .trust-section .btn-dark:hover {
+            background-color: #111;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 991px) {
+            .trust-section {
+                padding-top: 4rem !important;
+                padding-bottom: 5rem !important;
+            }
+
+            .trust-section h2 {
+                font-size: 2.6rem;
+            }
+
+            /* Just ~10 lines - optional */
+            @media (min-width: 992px) {
+                section {
+                    padding: 7rem 1rem !important;
+                }
+            }
+
+            .btn-dark.rounded-pill:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+            }
+
+            img.img-fluid {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            footer h5 {
+                font-size: 1.1rem;
+                /* Slightly smaller headings */
+            }
+
+            footer ul li a {
+                font-size: 0.95rem;
+                /* Easier tap targets */
+            }
+
+            footer .col {
+                margin-bottom: 2rem !important;
+                /* More space between sections */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand" href="#">
+                <!-- Replace with your real logo -->
+                <img src="./images/image.png" alt="htmlBurger">
+                htmlBurger®
+                <span class="since d-block">Since 2007</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-2 me-auto me-lg-5">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            ALL SERVICES
+                        </a>
+                        <ul class="dropdown-menu shadow-lg border-0 rounded-3 p-3"
+                            style="min-width: 280px; font-size: 0.95rem;">
+                            <li><a class="dropdown-item py-2" href="#">Front-End Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">WordPress Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">WooCommerce Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Shopify Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">React Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Vue Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">HubSpot Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Webflow Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Contentful Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Craft CMS Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Squarespace Development</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Email Templates Coding</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Website Maintenance</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Website Redesign Services</a></li>
+                            <li><a class="dropdown-item py-2" href="#">Other Design Services</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">OUR SERVICES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">FOR AGENCIES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">ABOUT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">BLOG</a></li>
+                </ul>
+
+                <div class="d-flex gap-3 align-items-center">
+                    <a href="#" class="btn btn-outline-conversation">START A CONVERSATION</a>
+                    <a href="#" class="btn btn-get-quote d-flex align-items-center">
+                        GET A QUOTE <span class="ms-2">🔒</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-9 text-center">
+
+                    <h1 class="display-3 fw-black mb-4 mb-lg-5">
+                        Reliable, Scalable, and<br class="d-none d-md-block">
+                        <span class="highlight">Efficient Web Design</span><br class="d-none d-md-block">
+                        & Coding Services
+                    </h1>
+
+                    <!-- Main Illustration - REPLACE THIS WITH YOUR ACTUAL SVG/PNG -->
+                    <div class="illustration-wrapper mx-auto mb-5 mb-lg-6">
+                        <img src="your-burger-illustration.svg" alt="htmlBurger Hero Illustration"
+                            class="img-fluid hero-illustration" style="max-height: 420px;">
+                        <!-- 
+            Recommended size: ~580–620px wide × 380–440px tall
+            Best format: SVG for crisp scaling
+          -->
+                    </div>
+
+                    <a href="#" class="btn btn-quote btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg">
+                        GET A QUOTE
+                    </a>
+
+                    <div class="risk-badges mt-5 mb-5">
+                        <ul class="list-inline fs-5 fw-medium text-secondary">
+                            <li class="list-inline-item">• 100% Risk-Free</li>
+                            <li class="list-inline-item">• Try Before You Buy</li>
+                            <li class="list-inline-item">• No Payment Required</li>
+                        </ul>
+                    </div>
+
+                    <p class="fs-5 fw-medium text-muted mb-5">
+                        Trusted by 5,000+ businesses and creative agencies worldwide<br class="d-none d-sm-inline">
+                        from all shapes and sizes.
+                    </p>
+
+                    <!-- Client logos - replace src with real grayscale logos -->
+                    <div class="client-logos d-flex flex-wrap justify-content-center gap-4 gap-lg-5 mt-4 opacity-75">
+                        <img src="logo-dictionary.png" alt="Dictionary.com" height="38">
+                        <img src="logo-penguin.png" alt="Penguin" height="38">
+                        <img src="logo-primaryrecord.png" alt="Primary Record" height="38">
+                        <img src="logo-pilotly.png" alt="Pilotly" height="38">
+                        <img src="logo-nibble.png" alt="Nibble" height="38">
+                        <img src="logo-ema.png" alt="ëma" height="38">
+                        <img src="logo-lookback.png" alt="Lookback" height="38">
+                        <img src="logo-tulip.png" alt="TULIP" height="38">
+                        <img src="logo-untold.png" alt="untold" height="38">
+                    </div>
+
+                    <!-- Trust / About Service Section -->
+                    <section class="trust-section py-5 py-lg-7 bg-light">
+                        <div class="container">
+                            <div class="row align-items-center g-5">
+
+                                <!-- Left - Image Column -->
+                                <div class="col-lg-6">
+                                    <div class="image-wrapper rounded-4 overflow-hidden shadow-lg">
+                                        <!-- Replace this src with your actual office/team image -->
+                                        <img src="./images/image_office.png" alt="Our Web Development Team"
+                                            class="img-fluid w-100">
+                                    </div>
+                                </div>
+
+                                <!-- Right - Text Content -->
+                                <div class="col-lg-6">
+                                    <div class="pe-lg-4">
+
+                                        <h2 class="display-5 fw-bold mb-4">
+                                            Web development service<br>
+                                            <span class="text-warning">you can trust.</span>
+                                        </h2>
+
+                                        <p class="lead fw-medium text-muted mb-4">
+                                            We offer a reliable and easy-to-use web development service that empowers
+                                            you
+                                            to take control of your project from start to finish.
+                                        </p>
+
+                                        <p class="fs-5 text-secondary mb-5">
+                                            With a commitment to direct and open communication, high code quality,
+                                            and a reliable post-delivery support, we help you scale your business
+                                            and achieve your goals.
+                                        </p>
+
+                                        <a href="#" class="btn btn-dark btn-lg px-5 py-3 fw-bold rounded-pill">
+                                            START A CONVERSATION
+                                        </a>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- Risk-Free Pilot Run - minimal version -->
+                        <section class="my-4 my-md-5">
+                            <div class="container-fluid px-0">
+                                <img src="./images/RIsk_free.jpg" alt="Risk-Free Pilot Run section"
+                                    class="w-100 d-block"
+                                    style="height: auto; max-height: 700px; object-fit: contain; background: #fef9e7;"
+                                    optional light bg fallback -->
+                                >
+                            </div>
+                        </section>................
+                        <!-- === Variation 2 - With background image === -->
+                        <section class="py-5 py-md-6 text-center text-dark" style="background: linear-gradient(rgba(255,235,59,0.88), rgba(255,235,59,0.92)),
+                url('images/cta-bg.jpg') center/cover no-repeat;">
+                            <div class="container">
+                                <div class="row justify-content-center">
+                                    <div class="col-lg-8 col-xl-7">
+
+                                        <h1 class="display-4 fw-bold mb-4 text-shadow">
+                                            Let's Get Started Now!
+                                        </h1>
+
+                                        <p class="lead fs-4 mb-5 text-shadow">
+                                            Ready to bring your project to life? Our team of experts is here to
+                                            help.<br>
+                                            Request a quote today to get started or begin a conversation...
+                                        </p>
+
+                                        <div class="d-grid d-sm-flex justify-content-sm-center gap-3">
+                                            <a href="#!" class="btn btn-dark btn-lg px-5 py-3 fw-bold shadow-lg">
+                                                GET A QUOTE FOR YOUR PROJECT
+                                            </a>
+                                        </div>
+
+                                        <p class="mt-5 mb-0 fs-5">
+                                            <a href="#!" class="text-dark fw-medium text-decoration-underline">
+                                                or start a conversation
+                                            </a>
+                                        </p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <style>
+                            .text-shadow {
+                                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+                            }
+                        </style>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="bg-light text-dark py-5">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-5">
+
+                <!-- Column 1: Quick Links -->
+                <div>
+                    <h5 class="fw-bold text-uppercase mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Home</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Our Work</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">About</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">For Agencies</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Services</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Reviews</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Client Area</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Services -->
+                <div>
+                    <h5 class="fw-bold text-uppercase mb-4">Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Front-End Development</a>
+                        </li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">WordPress Development</a>
+                        </li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">WooCommerce Development</a>
+                        </li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Shopify Development</a>
+                        </li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">React Development</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Vue Development</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Squarespace Development</a>
+                        </li>
+                        <!-- Add more services as needed -->
+                    </ul>
+                </div>
+
+                <!-- Column 3: Get in Touch -->
+                <div>
+                    <h5 class="fw-bold text-uppercase mb-4">Get in Touch</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Get a Quote</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Start a Conversation</a>
+                        </li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Submit an Inquiry</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Book a Call</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none d-block mb-2">Contact Us</a></li>
+                    </ul>
+
+                    <div class="mt-4">
+                        <p class="mb-1"><strong>US:</strong> +1 844 224 1228</p>
+                        <p class="mb-1"><strong>UK:</strong> +44 203 637 5848</p>
+                        <p class="mb-2">
+                            <a href="mailto:info@htmlburger.com" class="text-muted text-decoration-none">
+                                info@htmlburger.com
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="mt-3">
+                        <a href="#" class="text-muted me-3 fs-5"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-muted me-3 fs-5"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-muted fs-5"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 4: Logo + Our Family -->
+                <div>
+                    <div class="mb-4">
+                        <!-- Replace with actual logo if available: <img src="logo.png" alt="htmlBurger" class="mb-3" style="max-width: 180px;"> -->
+                        <h3 class="fw-bold mb-1">htmlBurger<sup>®</sup></h3>
+                        <small class="text-muted">Our Family</small>
+                    </div>
+
+                    <p class="text-muted mb-3">
+                        htmlBurger is a service by 2create.io. Some of our other related products and services are:
+                    </p>
+
+                    <ul class="list-unstyled">
+                        <li><a href="https://in-houseteam.com"
+                                class="text-muted text-decoration-none d-block mb-2">in-houseteam.com</a></li>
+                        <li><a href="https://mailbakery.com"
+                                class="text-muted text-decoration-none d-block mb-2">mailbakery.com</a></li>
+                        <li><a href="https://kitchen.co"
+                                class="text-muted text-decoration-none d-block mb-2">kitchen.co</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom copyright bar -->
+        <div class="bg-secondary text-white py-4 mt-5 text-center small">
+            <div class="container">
+                © Copyright 2007–2026 htmlBurger.com
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+
+
+</body>
+
+</html>
